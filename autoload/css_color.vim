@@ -203,7 +203,9 @@ function! s:create_syn_match()
 endfunction
 
 function! s:clear_matches()
-	call map(get(w:, 'css_color_match_id', []), 'matchdelete(v:val)')
+	for l:id in get(w:, 'css_color_match_id', [])
+		silent! call matchdelete(l:id)
+	endfor
 	let w:css_color_match_id = []
 endfunction
 
